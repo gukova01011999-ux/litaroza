@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Таро онлайн</title>
+    <style>
+        body {
+            background: #1a0b2e;
+            color: white;
+            font-family: Arial;
+            text-align: center;
+            padding: 50px;
+        }
+        button {
+            background: #9b59b6;
+            color: white;
+            font-size: 18px;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        input {
+            padding: 10px;
+            font-size: 16px;
+            width: 300px;
+        }
+        .cards {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .card {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 15px;
+            width: 200px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🔮 Гадание Таро</h1>
+<p>Задай вопрос и нажми на кнопку</p>
+
+<input type="text" id="question" placeholder="Например: Что меня ждёт завтра?">
+<
+<button onclick="drawCards()">✨ Вытянуть три карты ✨</button>
+
+<div id="result" class="cards"></div>
+
+<script>
+function drawCards() {
+    var question = document.getElementById('question').value;
+    if (question === '') {
+        alert('Напиши свой вопрос!');
+        return;
+    }
+    
+    var cards = ['Шут', 'Маг', 'Жрица', 'Императрица', 'Император', 'Иерофант', 'Влюбленные', 'Колесница', 'Сила', 'Отшельник', 'Колесо', 'Справедливость', 'Повешенный', 'Смерть', 'Умеренность', 'Дьявол', 'Башня', 'Звезда', 'Луна', 'Солнце', 'Суд', 'Мир'];
+    
+    var meanings = {
+        'Шут': 'Новое начало', 'Маг': 'Ты сможешь', 'Жрица': 'Слушай себя', 'Императрица': 'Творчество', 'Император': 'Порядок', 'Иерофант': 'Совет', 'Влюбленные': 'Выбор', 'Колесница': 'Победа', 'Сила': 'Терпение', 'Отшельник': 'Поиск', 'Колесо': 'Удача', 'Справедливость': 'Честность', 'Повешенный': 'Пауза', 'Смерть': 'Перемены', 'Умеренность': 'Баланс', 'Дьявол': 'Освобождение', 'Башня': 'Крах', 'Звезда': 'Надежда', 'Луна': 'Страхи', 'Солнце': 'Радость', 'Суд': 'Пробуждение', 'Мир': 'Гармония'
+    };
+    
+    var shuffled = cards.slice();
+    for (var i = shuffled.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var temp = shuffled[i];
+        shuffled[i] = shuffled[j];
+        shuffled[j] = temp;
+    }
+    
+    var c1 = shuffled[0];
+    var c2 = shuffled[1];
+    var c3 = shuffled[2];
+    
+    var orient1 = Math.random() < 0.5 ? '🔼 Прямое' : '🔽 Перевернутое';
+    var orient2 = Math.random() < 0.5 ? '🔼 Прямое' : '🔽 Перевернутое';
+    var orient3 = Math.random() < 0.5 ? '🔼 Прямое' : '🔽 Перевернутое';
+    
+    var html = '<div class="card"><h3>📜 Прошлое</h3><b>' + c2 + '</b><br>' + orient1 + '<br>' + meanings[c1] + '</div>';
+    html = html + '<div class="card"><h3>⚡ Настоящее</h3><b>' + c2 + '</b><br>' + orient2 + '<br>' + meanings[c2] + '</div>';
+    html = html + '<div class="card"><h3>🔮 Будущее</h3><b>' + c3 + '</b><br>' + orient3 + '<br>' + meanings[c3] + '</div>';
+    
+    document.getElementById('result').innerHTML = html;
+}
+</script>
+
+</body>
+</html>
